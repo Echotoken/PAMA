@@ -1,0 +1,22 @@
+# PAMA Qwen2.5 MATH reproduction — pinned dependencies.
+#
+# Install with:
+#   python -m pip install -r requirements.txt
+#
+# PyTorch 2.5.1 with CUDA 12.4 is the tested build for the Linux GPU workflow.
+# If your CUDA driver differs, swap the torch wheel to a matching build
+# (https://pytorch.org/get-started/locally/) and keep the rest pinned.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1+cu124
+transformers==5.12.1
+peft==0.19.1
+accelerate==1.14.0
+numpy==2.1.3
+pandas==3.0.3
+scikit-learn==1.9.0
+matplotlib==3.9.2
+tqdm==4.68.2
+sentencepiece==0.2.1
+safetensors==0.8.0
+tokenizers==0.22.2
+huggingface-hub==1.21.0

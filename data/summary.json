@@ -1,0 +1,10 @@
+{
+  "source": "/root/autodl-tmp/math_test.parquet",
+  "source_unique": 5000,
+  "member_count": 1000,
+  "nonmember_count": 4000,
+  "member_design": "nested: previous N500 members + previous N500 nonmembers",
+  "strict_overlap_count": 0,
+  "seed": 42,
+  "purpose": "Gemma MATH N1000 E10 distillation followed by 1000+4000 low-FPR audit"
+}

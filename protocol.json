@@ -1,0 +1,47 @@
+{
+  "dataset": "MATH",
+  "model_pair": {
+    "student": "Qwen/Qwen2.5-3B-Instruct",
+    "teacher": "Qwen/Qwen2.5-14B-Instruct"
+  },
+  "seed": 42,
+  "distillation": {
+    "member_prompts": 1000,
+    "epochs": 10,
+    "objective": "KL(Student || Teacher) on student-generated trajectories",
+    "learning_rate": 0.0001,
+    "optimizer": "AdamW",
+    "lr_scheduler": "none",
+    "warmup_steps": 0,
+    "generation_max_new_tokens": 128,
+    "generation_temperature": 0.8,
+    "generation_top_p": 0.95,
+    "kl_temperature": 1.0,
+    "gradient_clip_norm": 1.0,
+    "lora_rank": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.0,
+    "prompt_format": "chat"
+  },
+  "whitebox_audit": {
+    "member_prompts": 1000,
+    "non_member_prompts": 1000,
+    "response_count_per_context_source": 10,
+    "total_responses_per_prompt": 20,
+    "context_protocol": "S_pre for Zlib, Min-K, TAG, and TAEG; S_post for SD",
+    "max_new_tokens": 128,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "prompt_format": "chat",
+    "min_k_fraction": 0.05,
+    "logreg_repeats": 5,
+    "logreg_folds": 5,
+    "logreg_c": 1.0,
+    "fusion": "five-signal L2 logistic regression with 5x repeated stratified 5-fold OOF predictions"
+  },
+  "data_source": {
+    "member": "member_1000.json",
+    "non_member_pool": "nonmember_4000.json",
+    "non_member_selection": "1000 entries sampled without replacement using seed 42; source metadata reports zero member/non-member overlap"
+  }
+}
